@@ -1,0 +1,119 @@
+# Élégance Tissu — configuration du panneau /admin (Decap CMS + Netlify Identity / Git Gateway)
+backend:
+  name: git-gateway
+  branch: main            # branche du dépôt GitHub publiée par Netlify
+
+locale: fr
+site_url: https://www.elegancetissu.ma
+display_url: https://www.elegancetissu.ma
+logo:
+  src: /images/emblem.png
+  show_in_header: false
+publish_mode: simple      # chaque « Publier » met le site à jour directement
+show_preview_links: false
+
+# Photos envoyées depuis le panneau → dossier images/uploads (les photos d'origine y sont aussi)
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: site
+    label: "Élégance Tissu — Contenu du site / محتوى الموقع"
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: content
+        label: "Contenu modifiable / المحتوى القابل للتعديل"
+        file: data/content.json
+        format: json
+        fields:
+          # ───────── 1) Magasin & réalisations ─────────
+          - label: "1) Photos du magasin et réalisations / صور المحل والمشاريع المنجزة (01)"
+            name: gallery
+            widget: list
+            min: 1
+            summary: "{{fields.alt_fr}}  —  {{fields.image}}"
+            hint: "Ajoutez, supprimez ou glissez-déposez pour changer l’ordre. Photo verticale ou horizontale conseillée : 900 px de large minimum. / أضف، احذف أو رتّب الصور بالسحب."
+            fields:
+              - { label: "Photo / الصورة", name: image, widget: image, choose_url: false }
+              - { label: "Description FR (facultatif)", name: alt_fr, widget: string, required: false }
+              - { label: "الوصف بالعربية (اختياري)", name: alt_ar, widget: string, required: false }
+
+          # ───────── 2) Tissus ─────────
+          - label: "2) Photos des tissus / صور الأقمشة (02 Nos Tissus)"
+            name: fabrics
+            widget: list
+            min: 1
+            summary: "{{fields.alt_fr}}  —  {{fields.image}}"
+            hint: "Ajoutez, supprimez ou glissez-déposez pour changer l’ordre. / أضف، احذف أو رتّب صور الأثواب."
+            fields:
+              - { label: "Photo / الصورة", name: image, widget: image, choose_url: false }
+              - { label: "Description FR (facultatif)", name: alt_fr, widget: string, required: false }
+              - { label: "الوصف بالعربية (اختياري)", name: alt_ar, widget: string, required: false }
+
+          # ───────── 3) Horaires ─────────
+          - label: "3) Horaires d’ouverture / أوقات العمل"
+            name: hours
+            widget: object
+            hint: "Le badge « Ouvert / Fermé » du haut de page se met à jour automatiquement (heure du Maroc). / الشارة المباشرة كتتحدث وحدها."
+            fields:
+              - label: "Ouverture / وقت الفتح (HH:MM)"
+                name: open
+                widget: string
+                default: "09:00"
+                pattern: ['^([01]?\d|2[0-3]):[0-5]\d$', "Format HH:MM, ex. 09:00"]
+              - label: "Fermeture / وقت الإغلاق (HH:MM)"
+                name: close
+                widget: string
+                default: "20:30"
+                pattern: ['^([01]?\d|2[0-3]):[0-5]\d$', "Format HH:MM, ex. 20:30"]
+              - label: "Jour(s) de fermeture / يوم (أيام) الإغلاق"
+                name: closed_days
+                widget: select
+                multiple: true
+                default: ["0"]
+                options:
+                  - { label: "Dimanche / الأحد", value: "0" }
+                  - { label: "Lundi / الاثنين", value: "1" }
+                  - { label: "Mardi / الثلاثاء", value: "2" }
+                  - { label: "Mercredi / الأربعاء", value: "3" }
+                  - { label: "Jeudi / الخميس", value: "4" }
+                  - { label: "Vendredi / الجمعة", value: "5" }
+                  - { label: "Samedi / السبت", value: "6" }
+
+          # ───────── 4) Vendredi & occasions ─────────
+          - label: "4a) Message du vendredi / رسالة الجمعة"
+            name: friday
+            widget: object
+            fields:
+              - { label: "Activer le message du vendredi / تفعيل رسالة الجمعة", name: active, widget: boolean, default: true }
+              - { label: "Message FR", name: fr, widget: string, default: "Joumoua moubaraka" }
+              - { label: "الرسالة بالعربية", name: ar, widget: string, default: "جمعة مباركة" }
+          - label: "4b) Occasions et jours fériés / المناسبات والعطل"
+            name: occasions
+            widget: list
+            summary: "{{fields.title}}  ·  {{fields.from}} → {{fields.to}}"
+            hint: "Un message s’affiche en haut du site pendant les dates indiquées. Dates : MM-JJ (revient chaque année, ex. 11-18) ou AAAA-MM-JJ (date précise, ex. 2027-03-10). {Y} = année en cours. Les fêtes religieuses dépendent de la lune : vérifier chaque année. / الرسالة كتظهر فالتواريخ المحددة."
+            fields:
+              - { label: "Nom interne / اسم داخلي (لا يظهر في الموقع)", name: title, widget: string }
+              - { label: "Actif / مفعّل", name: active, widget: boolean, default: true }
+              - label: "Du / من"
+                name: from
+                widget: string
+                pattern: ['^(\d{4}-)?(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$', "Format MM-JJ ou AAAA-MM-JJ"]
+              - label: "Au / إلى"
+                name: to
+                widget: string
+                pattern: ['^(\d{4}-)?(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$', "Format MM-JJ ou AAAA-MM-JJ"]
+              - { label: "Message FR", name: fr, widget: string }
+              - { label: "الرسالة بالعربية", name: ar, widget: string }
+
+          # ───────── 5) Contact ─────────
+          - label: "5) Contact & WhatsApp / معلومات التواصل"
+            name: contact
+            widget: object
+            fields:
+              - { label: "Téléphone affiché / رقم الهاتف", name: phone, widget: string, hint: "Ex. 06 77 01 08 46" }
+              - { label: "Numéro WhatsApp / رقم واتساب", name: whatsapp, widget: string, hint: "Ex. 0677010846 ou 212677010846" }
+              - { label: "Lien de localisation Google Maps / رابط الموقع الجغرافي", name: maps_url, widget: string, hint: "Collez le lien « Partager » de Google Maps (https://…)" }

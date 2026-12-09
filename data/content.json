@@ -1,0 +1,202 @@
+{
+  "gallery": [
+    {
+      "image": "/images/uploads/work-01.jpg",
+      "alt_fr": "Photo 1",
+      "alt_ar": "صورة 1"
+    },
+    {
+      "image": "/images/uploads/work-02.jpg",
+      "alt_fr": "Photo 2",
+      "alt_ar": "صورة 2"
+    },
+    {
+      "image": "/images/uploads/work-03.jpg",
+      "alt_fr": "Photo 3",
+      "alt_ar": "صورة 3"
+    },
+    {
+      "image": "/images/uploads/work-04.jpg",
+      "alt_fr": "Photo 4",
+      "alt_ar": "صورة 4"
+    },
+    {
+      "image": "/images/uploads/work-05.jpg",
+      "alt_fr": "Photo 5",
+      "alt_ar": "صورة 5"
+    },
+    {
+      "image": "/images/uploads/work-06.jpg",
+      "alt_fr": "Photo 6",
+      "alt_ar": "صورة 6"
+    },
+    {
+      "image": "/images/uploads/work-07.jpg",
+      "alt_fr": "Photo 7",
+      "alt_ar": "صورة 7"
+    },
+    {
+      "image": "/images/uploads/work-08.jpg",
+      "alt_fr": "Photo 8",
+      "alt_ar": "صورة 8"
+    }
+  ],
+  "fabrics": [
+    {
+      "image": "/images/uploads/fabric-01.jpg",
+      "alt_fr": "Tissu 1",
+      "alt_ar": "ثوب 1"
+    },
+    {
+      "image": "/images/uploads/fabric-02.jpg",
+      "alt_fr": "Tissu 2",
+      "alt_ar": "ثوب 2"
+    },
+    {
+      "image": "/images/uploads/fabric-03.jpg",
+      "alt_fr": "Tissu 3",
+      "alt_ar": "ثوب 3"
+    },
+    {
+      "image": "/images/uploads/fabric-04.jpg",
+      "alt_fr": "Tissu 4",
+      "alt_ar": "ثوب 4"
+    },
+    {
+      "image": "/images/uploads/fabric-05.jpg",
+      "alt_fr": "Tissu 5",
+      "alt_ar": "ثوب 5"
+    }
+  ],
+  "hours": {
+    "open": "09:00",
+    "close": "20:30",
+    "closed_days": [
+      "0"
+    ]
+  },
+  "friday": {
+    "active": true,
+    "fr": "Joumoua moubaraka",
+    "ar": "جمعة مباركة"
+  },
+  "occasions": [
+    {
+      "title": "Fin d’année",
+      "active": true,
+      "from": "12-24",
+      "to": "12-31",
+      "fr": "À l’approche de la nouvelle année, toute l’équipe vous souhaite le meilleur",
+      "ar": "نقترب من سنة جديدة، نتمنى لكم سنة سعيدة ومباركة"
+    },
+    {
+      "title": "Nouvel An",
+      "active": true,
+      "from": "01-01",
+      "to": "01-03",
+      "fr": "Bonne année {Y}, que cette nouvelle année vous apporte le meilleur",
+      "ar": "عام سعيد {Y}، كل عام وأنتم بخير"
+    },
+    {
+      "title": "Manifeste de l’Indépendance",
+      "active": true,
+      "from": "01-11",
+      "to": "01-11",
+      "fr": "Commémoration du Manifeste de l’Indépendance",
+      "ar": "ذكرى تقديم وثيقة المطالبة بالاستقلال"
+    },
+    {
+      "title": "Fête du Travail",
+      "active": true,
+      "from": "05-01",
+      "to": "05-01",
+      "fr": "Bonne fête du Travail",
+      "ar": "عيد الشغل سعيد"
+    },
+    {
+      "title": "Fête du Trône",
+      "active": true,
+      "from": "07-30",
+      "to": "07-30",
+      "fr": "Fête du Trône, que le Maroc rayonne toujours",
+      "ar": "عيد العرش المجيد، كل عام والوطن بخير"
+    },
+    {
+      "title": "Oued Eddahab",
+      "active": true,
+      "from": "08-14",
+      "to": "08-14",
+      "fr": "Journée de la Récupération de Oued Eddahab",
+      "ar": "ذكرى استرجاع إقليم وادي الذهب"
+    },
+    {
+      "title": "Révolution du Roi et du Peuple",
+      "active": true,
+      "from": "08-20",
+      "to": "08-21",
+      "fr": "Révolution du Roi et du Peuple · Fête de la Jeunesse",
+      "ar": "ذكرى ثورة الملك والشعب وعيد الشباب"
+    },
+    {
+      "title": "Marche Verte",
+      "active": true,
+      "from": "11-06",
+      "to": "11-06",
+      "fr": "Anniversaire de la Marche Verte",
+      "ar": "ذكرى المسيرة الخضراء المظفرة"
+    },
+    {
+      "title": "Fête de l’Indépendance",
+      "active": true,
+      "from": "11-18",
+      "to": "11-18",
+      "fr": "Bonne fête de l’Indépendance",
+      "ar": "عيد الاستقلال المجيد"
+    },
+    {
+      "title": "Ramadan 2027",
+      "active": true,
+      "from": "2027-02-08",
+      "to": "2027-03-09",
+      "fr": "Ramadan Karim, que ce mois soit béni",
+      "ar": "رمضان كريم، كل عام وأنتم بخير"
+    },
+    {
+      "title": "Aïd al-Fitr 2027",
+      "active": true,
+      "from": "2027-03-10",
+      "to": "2027-03-12",
+      "fr": "Aïd Moubarak Saïd",
+      "ar": "عيد فطر مبارك سعيد"
+    },
+    {
+      "title": "Aïd al-Adha 2027",
+      "active": true,
+      "from": "2027-05-16",
+      "to": "2027-05-19",
+      "fr": "Aïd Al Adha Moubarak, joyeuse fête à vous et à vos proches",
+      "ar": "عيد أضحى مبارك سعيد"
+    },
+    {
+      "title": "Nouvel An hégirien 2027",
+      "active": true,
+      "from": "2027-06-06",
+      "to": "2027-06-07",
+      "fr": "Bonne année hégirienne",
+      "ar": "سنة هجرية سعيدة"
+    },
+    {
+      "title": "Mawlid 2027",
+      "active": true,
+      "from": "2027-08-14",
+      "to": "2027-08-16",
+      "fr": "Mawlid Moubarak",
+      "ar": "عيد المولد النبوي مبارك"
+    }
+  ],
+  "contact": {
+    "phone": "06 77 01 08 46",
+    "whatsapp": "212677010846",
+    "maps_url": "https://share.google/ed4c4OhExpGR3gmqD"
+  }
+}

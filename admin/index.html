@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Élégance Tissu · Panneau de gestion</title>
+<link rel="icon" href="/images/logo.jpg">
+<link rel="cms-config-url" type="text/yaml" href="/admin/config.yml">
+<style>
+  /* Habillage noir & or du panneau (Élégance Tissu) */
+  html,body{background:#0b0b0a}
+  #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(900px 500px at 50% 0,rgba(212,175,55,.14),transparent 60%),#0b0b0a;color:#e9d79a;font:500 13px/1.4 "Montserrat",system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;z-index:0}
+  #boot img{width:84px;height:84px;object-fit:contain;border-radius:50%}
+  #boot i{width:120px;height:2px;background:rgba(212,175,55,.25);position:relative;overflow:hidden;border-radius:2px}
+  #boot i:after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,#d4af37,transparent);animation:bt 1.2s infinite ease-in-out}
+  @keyframes bt{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+  /* page de connexion Decap */
+  [class*="AuthenticationPage"]{background:radial-gradient(900px 500px at 50% 0,rgba(212,175,55,.16),transparent 60%),#0b0b0a!important}
+  [class*="AuthenticationPage"] button{background:linear-gradient(135deg,#f2d06c,#d4af37 60%,#b8901f)!important;color:#15110a!important;font-weight:700}
+  [class*="AuthenticationPage"] h5,[class*="AuthenticationPage"] a{color:#e9d79a!important}
+</style>
+</head>
+<body>
+<div id="boot"><img src="/images/emblem.png" alt=""><span>Élégance Tissu</span><i></i></div>
+<!-- Netlify Identity (connexion) -->
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<!-- Decap CMS (version figée) -->
+<script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
+<script>
+  // après connexion/invitation : on revient toujours sur /admin/
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", function (user) {
+      if (!user) window.netlifyIdentity.on("login", function () { document.location.href = "/admin/"; });
+    });
+  }
+  window.addEventListener("load", function () {
+    var tries = 0, t = setInterval(function () {
+      var root = document.getElementById("nc-root");
+      if ((root && root.children.length) || ++tries > 80) { var b = document.getElementById("boot"); if (b) b.remove(); clearInterval(t); }
+    }, 150);
+  });
+</script>
+</body>
+</html>
