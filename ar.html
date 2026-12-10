@@ -528,33 +528,26 @@ img,video,svg,iframe,canvas{max-width:100%}
 /* 2) hero : plus de 3D / zoom / vh variable pendant le scroll */
 .hx{height:100vh!important;height:100svh!important;min-height:520px;perspective:none!important}
 .hsl{inset:0!important;transform:none!important;transition:none!important}
-.sl img,.sl.on img,.sl.out img{animation:none!important;transform:none!important}
+/* zoom lent et discret des photos du hero (transform uniquement, GPU) */
+.hsl,.sl{overflow:hidden}
+.sl img{transform:scale(1);transform-origin:50% 50%;backface-visibility:hidden}
+.sl.on img,.sl.out img{animation:hz 12s linear forwards!important;will-change:transform}
+.hx.off .sl img{animation-play-state:paused!important;will-change:auto}
+@keyframes hz{from{transform:scale(1)}to{transform:scale(1.08)}}
 body:before{bottom:auto!important;height:100vh!important;height:100svh!important}
 /* 3) hero desktop : photo encadree a droite, texte centre a gauche, aucune superposition */
-@media(min-width:1024px){
-.hx{height:auto!important;min-height:clamp(640px,100svh,880px)!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:clamp(40px,5vw,96px);padding:104px max(40px,calc((100% - 1280px)/2)) 72px;background:radial-gradient(760px 520px at 74% 46%,rgba(212,175,55,.13),transparent 68%),#0b0b0a}
-.hx .hsl{position:relative;grid-column:2!important;grid-row:1!important;justify-self:center;align-self:center;height:clamp(500px,calc(100svh - 200px),700px);width:auto;aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(212,175,55,.5);box-shadow:0 0 0 7px #0b0b0a,0 0 0 8px rgba(212,175,55,.28),0 40px 80px -30px rgba(0,0,0,.85);background:#0b0b0a}
-.hx .hsl:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,transparent 62%,rgba(8,7,5,.45))}
-.hx .hov,.hx .htop{display:none}
-.hx .sl:before{display:none!important}
-.hx .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important;object-position:var(--pm,50% 45%)!important}
-.hx .hsl .hxar{top:50%;margin-top:-21px;z-index:6}
-.hx .hsl .hxar.pv{left:14px}.hx .hsl .hxar.nx{right:14px}
-.hx .hc{grid-column:1!important;grid-row:1!important;align-self:center;justify-self:center;width:100%;max-width:520px;padding:0}
-.hx .hlogo{width:96px;height:96px}
-.hx h1{font-size:clamp(1.7rem,2.5vw,2.5rem)!important;letter-spacing:.2em;text-indent:.2em;margin-top:20px;white-space:nowrap}
-.hx .hsub{font-size:.8rem;margin-top:12px}
-html[lang=ar] .hx .hsub{font-size:1rem}
-.hx .tag{font-size:1.18rem!important;line-height:1.8;max-width:34ch;margin:16px auto 14px}
-html[lang=fr] .hx .tag{font-size:1.04rem!important}
+/* hero desktop : photo plein ecran (full-bleed), voile sombre leger, contenu centre */
+@media(min-width:900px){
+.hx .hsl{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto;border:0;box-shadow:none;overflow:hidden}
+.hx .sl img{object-fit:cover!important;object-position:var(--pm,50% 45%)!important}
+.hx .hov{display:block!important;background:linear-gradient(180deg,rgba(8,7,5,.45) 0%,rgba(8,7,5,.38) 35%,rgba(8,7,5,.5) 65%,rgba(11,11,10,.93) 100%)!important}
+.hx .hc{max-width:560px;margin-inline:auto}
+.hx h1{font-size:clamp(1.7rem,2.5vw,2.5rem)!important;letter-spacing:.2em;text-indent:.2em;white-space:nowrap}
+.hx .tag{font-size:1.15rem!important;max-width:36ch}
+html[lang=fr] .hx .tag{font-size:1.02rem!important}
 .hx .hc>.hbtn,.hx .hc>.hq{align-self:center;width:100%;max-width:440px}
-.hx .hbtn{margin-top:8px;padding:16px}
-.hx .hq{margin-top:12px;gap:10px}
-html[lang=fr] .hx .hq .btn{font-size:.68rem}
-.hx .hdots{margin-top:26px}
-.hx .hw-hero{margin-top:2px}
+.hx .hsl .hxar.pv{left:24px}.hx .hsl .hxar.nx{right:24px}
 }
-@media(min-width:1024px) and (max-height:760px){.hx{padding-block:88px 48px}.hx .hsl{height:clamp(460px,calc(100svh - 150px),600px)}}
 /* 4) services desktop : 4 cartes, image carree, textes et bouton visibles sans long defilement */
 @media(min-width:1100px){
 .sec:has([data-car=svc]){padding-block:52px 44px}
@@ -589,6 +582,41 @@ html .own .bio p:first-child{font-size:1.42rem;line-height:1.7;color:#f4ebd1}
 html[lang=fr] .own .bio p:first-child{font-size:1.3rem}
 }
 @media(min-width:700px) and (max-width:1023px){html .own .bio p{font-size:1.05rem}html .own .oh img{max-width:200px}}
+
+/* ===== v20 : mobile ultra-leger, boutons stables pendant le scroll ===== */
+/* le bouton ne reagit jamais au scroll : pas de :active/:hover colle, pas de zoom */
+.btn,.hbtn,.cc .go,.lbb .btn{touch-action:manipulation}
+@media(hover:none),(max-width:899px){
+.btn:active,.hbtn:active,.wz .btn:active,.pc:active,.oc:active,.wz .oc:active,.wz .oc.on:active,.hs a:active b,.gal img:active{transform:none!important;filter:none!important}
+.btn,.hbtn,.cc,.cc .go,.cc .go:after,.oc,.pc,.hxar,.car-a,.car-d button,.lang,.wfab,.hw-b{transition:none!important}
+.cc.on,.cc:hover{transform:none!important;box-shadow:none!important;border-color:rgba(212,175,55,.2)!important}
+.cc.on .im img,.cc:hover .im img,.cc.on .go:after,.cc:hover .go:after{transform:none!important}
+.cc .im{transform:none!important}
+/* apparition des sections : plus de glissement, rien ne bouge en defilant */
+.rv0,.rv0.in{opacity:1!important;transform:none!important;transition:none!important}
+/* pastille « ouvert » : fixe, sans pulsation infinie */
+.hw-b.is-open i{animation:none!important}
+/* bouton WhatsApp flottant : toujours en place */
+.wfab,.wfab.mv,.wfab.h{transition:none!important;transform:none!important}
+.wfab.mv{opacity:1!important;pointer-events:auto!important}
+/* formulaire : aucun calque 3D permanent */
+#form .wz{transform:none!important;will-change:auto!important;transition:box-shadow .2s}
+/* halo de fond : suit la page au lieu d'un calque fixe repeint a chaque scroll */
+body:before{position:absolute!important;top:0;height:100svh!important;inset-inline:0}
+body{position:relative}
+}
+@media(prefers-reduced-motion:reduce){.rv0,.rv0.in{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* ===== v21 : icones stables + zoom discret de la photo "Nous rendre visite" ===== */
+.ic,svg,.ib,.hw-b i,.hxar,.car-a,.lbn,.lbx{animation:none!important}
+.ic,.btn svg,.ib,.ib svg,.hxar svg,.car-a svg,.hxar,.car-a,.hxar:hover,.car-a:hover,.btn:hover .ic,.btn:active .ic,.hs a:active b{transform:none!important;transition:none!important}
+.cc .go:after,.cc.on .go:after,.cc:hover .go:after,[dir=rtl] .cc .go:after,[dir=rtl] .cc.on .go:after,[dir=rtl] .cc:hover .go:after{transform:none!important;transition:none!important}
+.scz{position:relative;overflow:hidden;border-bottom:1px solid var(--ln);background:#0b0b0a}
+.scz img{display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:cover;object-position:center;cursor:default;transform:scale(1);transform-origin:50% 50%;backface-visibility:hidden;animation:hz2 18s ease-in-out infinite alternate;animation-play-state:paused}
+.scz.on img{animation-play-state:running;will-change:transform}
+@keyframes hz2{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media(min-width:900px){.scz{border-bottom:0;border-inline-end:1px solid var(--ln)}.scz img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}}
+@media(prefers-reduced-motion:reduce){.sl.on img,.sl.out img,.scz img{animation:none!important;will-change:auto}}
 </style><meta name="view-transition" content="same-origin"><style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}</style><link rel="alternate" hreflang="fr" href="index.html"><link rel="alternate" hreflang="ar" href="ar.html"><link rel="alternate" hreflang="x-default" href="index.html"><script>(function(){var h=location.hash||'';if(/(invite|recovery|confirmation|email_change)_token=/.test(h))location.replace('/admin/'+h)})();</script><script>window.ET_DATA={"gallery":[{"image":"/images/uploads/work-01.jpg","alt_fr":"Photo 1","alt_ar":"صورة 1"},{"image":"/images/uploads/work-02.jpg","alt_fr":"Photo 2","alt_ar":"صورة 2"},{"image":"/images/uploads/work-03.jpg","alt_fr":"Photo 3","alt_ar":"صورة 3"},{"image":"/images/uploads/work-04.jpg","alt_fr":"Photo 4","alt_ar":"صورة 4"},{"image":"/images/uploads/work-05.jpg","alt_fr":"Photo 5","alt_ar":"صورة 5"},{"image":"/images/uploads/work-06.jpg","alt_fr":"Photo 6","alt_ar":"صورة 6"},{"image":"/images/uploads/work-07.jpg","alt_fr":"Photo 7","alt_ar":"صورة 7"},{"image":"/images/uploads/work-08.jpg","alt_fr":"Photo 8","alt_ar":"صورة 8"}],"fabrics":[{"image":"/images/uploads/fabric-01.jpg","alt_fr":"Tissu 1","alt_ar":"ثوب 1"},{"image":"/images/uploads/fabric-02.jpg","alt_fr":"Tissu 2","alt_ar":"ثوب 2"},{"image":"/images/uploads/fabric-03.jpg","alt_fr":"Tissu 3","alt_ar":"ثوب 3"},{"image":"/images/uploads/fabric-04.jpg","alt_fr":"Tissu 4","alt_ar":"ثوب 4"},{"image":"/images/uploads/fabric-05.jpg","alt_fr":"Tissu 5","alt_ar":"ثوب 5"}],"hours":{"open":"09:00","close":"20:30","closed_days":["0"]},"friday":{"active":true,"fr":"Joumoua moubaraka","ar":"جمعة مباركة"},"occasions":[{"title":"Fin d’année","active":true,"from":"12-24","to":"12-31","fr":"À l’approche de la nouvelle année, toute l’équipe vous souhaite le meilleur","ar":"نقترب من سنة جديدة، نتمنى لكم سنة سعيدة ومباركة"},{"title":"Nouvel An","active":true,"from":"01-01","to":"01-03","fr":"Bonne année {Y}, que cette nouvelle année vous apporte le meilleur","ar":"عام سعيد {Y}، كل عام وأنتم بخير"},{"title":"Manifeste de l’Indépendance","active":true,"from":"01-11","to":"01-11","fr":"Commémoration du Manifeste de l’Indépendance","ar":"ذكرى تقديم وثيقة المطالبة بالاستقلال"},{"title":"Fête du Travail","active":true,"from":"05-01","to":"05-01","fr":"Bonne fête du Travail","ar":"عيد الشغل سعيد"},{"title":"Fête du Trône","active":true,"from":"07-30","to":"07-30","fr":"Fête du Trône, que le Maroc rayonne toujours","ar":"عيد العرش المجيد، كل عام والوطن بخير"},{"title":"Oued Eddahab","active":true,"from":"08-14","to":"08-14","fr":"Journée de la Récupération de Oued Eddahab","ar":"ذكرى استرجاع إقليم وادي الذهب"},{"title":"Révolution du Roi et du Peuple","active":true,"from":"08-20","to":"08-21","fr":"Révolution du Roi et du Peuple · Fête de la Jeunesse","ar":"ذكرى ثورة الملك والشعب وعيد الشباب"},{"title":"Marche Verte","active":true,"from":"11-06","to":"11-06","fr":"Anniversaire de la Marche Verte","ar":"ذكرى المسيرة الخضراء المظفرة"},{"title":"Fête de l’Indépendance","active":true,"from":"11-18","to":"11-18","fr":"Bonne fête de l’Indépendance","ar":"عيد الاستقلال المجيد"},{"title":"Ramadan 2027","active":true,"from":"2027-02-08","to":"2027-03-09","fr":"Ramadan Karim, que ce mois soit béni","ar":"رمضان كريم، كل عام وأنتم بخير"},{"title":"Aïd al-Fitr 2027","active":true,"from":"2027-03-10","to":"2027-03-12","fr":"Aïd Moubarak Saïd","ar":"عيد فطر مبارك سعيد"},{"title":"Aïd al-Adha 2027","active":true,"from":"2027-05-16","to":"2027-05-19","fr":"Aïd Al Adha Moubarak, joyeuse fête à vous et à vos proches","ar":"عيد أضحى مبارك سعيد"},{"title":"Nouvel An hégirien 2027","active":true,"from":"2027-06-06","to":"2027-06-07","fr":"Bonne année hégirienne","ar":"سنة هجرية سعيدة"},{"title":"Mawlid 2027","active":true,"from":"2027-08-14","to":"2027-08-16","fr":"Mawlid Moubarak","ar":"عيد المولد النبوي مبارك"}],"contact":{"phone":"06 77 01 08 46","whatsapp":"212677010846","maps_url":"https://share.google/ed4c4OhExpGR3gmqD"}};</script></head><body><div class="sp" id="sp" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88zM20.46 3.49A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42z"/></symbol>
@@ -639,7 +667,7 @@ html[lang=fr] .own .bio p:first-child{font-size:1.3rem}
 <div class="fc dc"><span class="ib"><svg class="ic"><use href="#s-home"/></svg></span><div><h4>من الثوب حتى التسليم</h4><p>من اختيار الثوب حتى التركيب، مع نفس الفريق.</p></div></div></div></section>
 <section class="sec rv0"><div class="sh"><span class="n">06</span><h2>إرثنا</h2></div><div class="own dc"><div class="oh"><img class="emb" src="images/emblem.png" alt="Élégance Tissu" width="340" height="340" loading="lazy" decoding="async"><div><h3>الحاج سعيد وأنس</h3><div class="rl">تأسست بالقنيطرة سنة 1978</div></div></div><div class="bio"><p>Élégance Tissu بالقنيطرة خبرة منذ 1978. كنبيعو الأثواب والأقمشة، وكنديرو كذلك الصالونات والستائر والتجهيز.</p><p>كل مشروع كيبدا بالثوب: الملمس والنقوش والألوان اللي كتعطي الطابع لدارك.</p><p>السمعة اللي بنينا من 1978 محافظين عليها حتى لليوم، ورضا الزبناء هو هدفنا.</p></div>
 </div></section>
-<section class="sec rv0" id="loc"><div class="sh"><span class="n">07</span><h2>زورونا</h2></div><p class="lead">نلقاوكم بالقنيطرة. افتح الخريطة باش توصل لينا بسهولة.</p><div class="sc dc"><img src="images/magasin.jpg" width="1672" height="941" alt="واجهة محل Élégance Tissu بالقنيطرة" loading="lazy" decoding="async"><div class="sb"><h4>Élégance Tissu</h4><small>Kénitra</small><div class="hrs"><span>الهاتف</span><b dir="ltr">06 77 01 08 46</b></div><div class="hw"><span class="hw-b is-closed" data-live role="status"><i></i><span class="hw-tx"></span></span><table class="hw-t" aria-label="أوقات العمل"><tr data-d="1,2,3,4,5,6"><td>الاثنين – السبت</td><td dir="ltr">09:00 – 20:30</td></tr><tr data-d="0"><td>الأحد</td><td>مغلق</td></tr></table></div><div class="bb"><a class="btn b-p" href="https://share.google/ed4c4OhExpGR3gmqD" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg> الاتجاهات</a><a class="btn b-o" href="tel:+212677010846"><svg class="ic"><use href="#i-ph"/></svg> اتصال</a></div></div></div></section>
+<section class="sec rv0" id="loc"><div class="sh"><span class="n">07</span><h2>زورونا</h2></div><p class="lead">نلقاوكم بالقنيطرة. افتح الخريطة باش توصل لينا بسهولة.</p><div class="sc dc"><div class="scz"><img src="images/magasin.jpg" width="1672" height="941" alt="واجهة محل Élégance Tissu بالقنيطرة" loading="lazy" decoding="async"></div><div class="sb"><h4>Élégance Tissu</h4><small>Kénitra</small><div class="hrs"><span>الهاتف</span><b dir="ltr">06 77 01 08 46</b></div><div class="hw"><span class="hw-b is-closed" data-live role="status"><i></i><span class="hw-tx"></span></span><table class="hw-t" aria-label="أوقات العمل"><tr data-d="1,2,3,4,5,6"><td>الاثنين – السبت</td><td dir="ltr">09:00 – 20:30</td></tr><tr data-d="0"><td>الأحد</td><td>مغلق</td></tr></table></div><div class="bb"><a class="btn b-p" href="https://share.google/ed4c4OhExpGR3gmqD" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg> الاتجاهات</a><a class="btn b-o" href="tel:+212677010846"><svg class="ic"><use href="#i-ph"/></svg> اتصال</a></div></div></div></section>
 <section class="sec rv0"><div class="sh"><span class="n">08</span><h2>تواصل معانا</h2></div><div class="ct-g"><a class="ct dc k-wa" href="https://wa.me/212677010846" target="_blank" rel="noopener"><b><svg class="ic"><use href="#i-wa"/></svg></b><span>WhatsApp<small>06 77 01 08 46</small></span></a><a class="ct dc k-ph" href="tel:+212677010846"><b><svg class="ic"><use href="#i-ph"/></svg></b><span>اتصال مباشر<small>06 77 01 08 46</small></span></a><a class="ct dc k-ig" href="https://www.instagram.com/elegance.tissu" target="_blank" rel="noopener"><b><svg class="ic"><use href="#i-ig"/></svg></b><span>Instagram<small>@elegance.tissu</small></span></a><a class="ct dc k-fb" href="{'ar': ('الأقمشة', 'تشكيلة من الأثواب المتوفرة عندنا: مخمل، جاكار ومطرز.', 'ثوب'), 'fr': ('Nos tissus', 'Un aperçu de nos étoffes : velours, jacquards et brodés.', 'Tissu')}" target="_blank" rel="noopener"><b><svg class="ic"><use href="#i-fb"/></svg></b><span>Facebook<small>الصفحة الرسمية</small></span></a><a class="ct dc k-tt" href="https://www.tiktok.com/@tissuelegance1" target="_blank" rel="noopener"><b><svg class="ic"><use href="#i-tt" transform="translate(-.7 -.7)" style="color:#25F4EE"/><use href="#i-tt" transform="translate(.7 .7)" style="color:#FE2C55"/><use href="#i-tt" style="color:#fff"/></svg></b><span>TikTok<small>@tissuelegance1</small></span></a><a class="ct dc" href="https://share.google/ed4c4OhExpGR3gmqD" target="_blank" rel="noopener"><b style="background:#fff"><svg class="ic"><use href="#i-gm"/></svg></b><span>Google Maps<small>الموقع على الخريطة</small></span></a></div></section>
 <footer>© <b>Élégance Tissu</b> — Kénitra</footer>
 </div></div>
@@ -680,7 +708,7 @@ h.addEventListener('pointerdown',function(e){if(e.target.closest('.hxar,.hdots,a
 h.addEventListener('pointermove',function(e){if(!rm)tilt(e.clientX,e.clientY)});
 h.addEventListener('pointerup',function(e){if(!dr)return;dr=false;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){dx<0?next():prev()}rst()});
 h.addEventListener('pointercancel',function(){dr=false;rst()});
-auto();var f=document.querySelector('.wfab');if(f&&window.IntersectionObserver){f.classList.add('h');var hid={};new IntersectionObserver(function(es){es.forEach(function(e){hid[e.target.className]=e.intersectionRatio>.45});f.classList.toggle('h',Object.keys(hid).some(function(k){return hid[k]}))},{threshold:[0,.45,.6,1]}).observe(h);var io2=new IntersectionObserver(function(es){es.forEach(function(e){hid[e.target.className]=e.isIntersecting});f.classList.toggle('h',Object.keys(hid).some(function(k){return hid[k]}))},{threshold:.05});['.wz','.ct-g','.nbn'].forEach(function(q){var el=document.querySelector(q);if(el)io2.observe(el)});}})();</script>
+auto();if(window.IntersectionObserver)new IntersectionObserver(function(es){h.classList.toggle('off',!es[0].isIntersecting);if(es[0].isIntersecting){paused=false;auto()}else{paused=true;clearTimeout(t)}},{threshold:0}).observe(h);var f=document.querySelector('.wfab');if(f&&window.IntersectionObserver){f.classList.add('h');var hid={};new IntersectionObserver(function(es){es.forEach(function(e){hid[e.target.className]=e.intersectionRatio>.45});f.classList.toggle('h',Object.keys(hid).some(function(k){return hid[k]}))},{threshold:[0,.45,.6,1]}).observe(h);var io2=new IntersectionObserver(function(es){es.forEach(function(e){hid[e.target.className]=e.isIntersecting});f.classList.toggle('h',Object.keys(hid).some(function(k){return hid[k]}))},{threshold:.05});['.wz','.ct-g','.nbn'].forEach(function(q){var el=document.querySelector(q);if(el)io2.observe(el)});}})();</script>
 <script>(function(){
 /* ========= RÉGLAGES FACILES À MODIFIER ========= */
 var TZ='Africa/Casablanca';
@@ -720,7 +748,7 @@ window.ETlive=render;render();setInterval(render,30000);document.addEventListene
 })();
 </script><script>(function(){
 var sp=document.getElementById('sp');
-if(sp){var tk=0;function up(){tk=0;var d=document.documentElement,m=d.scrollHeight-innerHeight;sp.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'}
+if(sp){var tk=0,mx=0;function mm(){mx=document.documentElement.scrollHeight-innerHeight}function up(){tk=0;sp.style.transform='scaleX('+(mx>0?Math.min(1,scrollY/mx):0)+')'}mm();addEventListener('load',function(){mm();up()});addEventListener('resize',mm);if(window.ResizeObserver)new ResizeObserver(mm).observe(document.body);
 addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);up()}
 var lb=document.getElementById('lb');if(!lb)return;
 lb.innerHTML='<button type="button" class="lbx" aria-label="Fermer">&times;</button><button type="button" class="lbn lbp" aria-label="Précédent">&#8249;</button><button type="button" class="lbn lbq" aria-label="Suivant">&#8250;</button><img id="lbi" alt=""><div class="lbb"><a class="btn b-p" id="lbf" href="#form">اطلب عرض الثمن</a><a class="btn b-o" id="lbw" target="_blank" rel="noopener">WhatsApp</a></div>';
@@ -736,6 +764,8 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))
 var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)show(k+(dx<0?1:-1))});
 })();
 ;(function(){function up(){document.querySelectorAll('.car img[loading=lazy]').forEach(function(i){i.loading='eager'})}function go(){window.requestIdleCallback?requestIdleCallback(up,{timeout:2500}):setTimeout(up,1200)}if(document.readyState==='complete')go();else addEventListener('load',go);var l=document.getElementById('lbi');if(l)l.decoding='async'})();
+
+;(function(){var z=document.querySelector('.scz');if(!z||!window.IntersectionObserver)return;new IntersectionObserver(function(e){z.classList.toggle('on',e[0].isIntersecting)},{threshold:.05}).observe(z)})();
 </script><script>(function(){var w=document.querySelector('#form .wz');if(!w)return;
 var fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;if(!fine)return;
 var raf=0;function reset(){cancelAnimationFrame(raf);w.style.setProperty('--rx','0deg');w.style.setProperty('--ry','0deg')}
@@ -746,7 +776,7 @@ w.addEventListener('pointerleave',reset);w.addEventListener('focusin',reset);
 (function(){var ok=0;setTimeout(function(){ok=1},900);
 window.wzScroll=function(){if(!ok)return;var w=document.querySelector('#form .wz');if(!w)return;var r=w.getBoundingClientRect();
  if(r.top<0||r.top>innerHeight-120){var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;window.scrollTo({top:Math.max(0,scrollY+r.top-14),behavior:rm?'auto':'smooth'})}}})();
-</script><script>(function(){var f=document.querySelector('.wfab');if(!f)return;var t;addEventListener('scroll',function(){f.classList.add('mv');clearTimeout(t);t=setTimeout(function(){f.classList.remove('mv')},450)},{passive:true})})();</script><script>(function(){document.querySelectorAll('[data-car]').forEach(function(c){var t=c.querySelector('.car-t'),rtl=getComputedStyle(t).direction==='rtl',cs=[].slice.call(t.children),dots=c.querySelector('.car-d'),pv=c.querySelector('.pv'),nx=c.querySelector('.nx'),cur=0,np=0;
+</script><script>(function(){document.querySelectorAll('[data-car]').forEach(function(c){var t=c.querySelector('.car-t'),rtl=getComputedStyle(t).direction==='rtl',cs=[].slice.call(t.children),dots=c.querySelector('.car-d'),pv=c.querySelector('.pv'),nx=c.querySelector('.nx'),cur=0,np=0;
 function step(){cs=[].slice.call(t.children);if(cs.length<2)return 1;var a=cs[0].getBoundingClientRect(),b=cs[1].getBoundingClientRect();return Math.abs(b.left-a.left)||a.width}
 function vis(){return Math.max(1,Math.round(t.clientWidth/step()))}
 function build(){cs=[].slice.call(t.children);np=Math.max(1,cs.length-vis()+1);dots.innerHTML='';for(var k=0;k<np;k++){(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',String(k+1));b.onclick=function(){go(k)};dots.appendChild(b)})(k)}upd()}
